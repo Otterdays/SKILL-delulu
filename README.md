@@ -1,65 +1,102 @@
+<div align="center">
+
+<img src="./assets/hero-banner.png" alt="delulu — a dim beam refracted through a smoked-glass prism and brass calibration rings into indigo, cyan, and amber rays" width="100%" />
+
 # delulu
 
-> **Turn timid prompts into lucidly delusional, self-verifying agent prompts — without executing a thing.**
+**Turn timid prompts into lucidly delusional, self-verifying agent prompts — without executing a thing.**
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-blueviolet)](./SKILL.md)
-[![Mode](https://img.shields.io/badge/Mode-Rewrite_Only-orange)](#output-contract)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+<p align="center">
+  <a href="./SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-SKILL.md-6366F1?style=for-the-badge&labelColor=0B0F17&logo=sparkles&logoColor=white" alt="Agent Skill SKILL.md" /></a>
+  <a href="#output-contract"><img src="https://img.shields.io/badge/Mode-Rewrite_Only-F59E0B?style=for-the-badge&labelColor=0B0F17" alt="Mode Rewrite Only" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Otterdays/SKILL-delulu?style=for-the-badge&labelColor=0B0F17&color=10B981" alt="MIT License" /></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Format-Agent_Skills-22D3EE?style=for-the-badge&labelColor=0B0F17" alt="Agent Skills Format" /></a>
+  <a href="https://github.com/Otterdays/SKILL-delulu/commits"><img src="https://img.shields.io/github/last-commit/Otterdays/SKILL-delulu?style=for-the-badge&labelColor=0B0F17&color=818CF8" alt="Last Commit" /></a>
+  <a href="https://github.com/Otterdays/SKILL-delulu/stargazers"><img src="https://img.shields.io/github/stars/Otterdays/SKILL-delulu?style=for-the-badge&labelColor=0B0F17&color=F59E0B&logo=github&logoColor=white" alt="GitHub Stars" /></a>
+</p>
 
-**`delulu`** is a portable AI coding-agent skill ([`SKILL.md`](./SKILL.md)) that rehashes your prompt instead of running it.
+<p align="center">
+  <a href="#highlights">Highlights</a> &nbsp;·&nbsp;
+  <a href="#how-it-works">How It Works</a> &nbsp;·&nbsp;
+  <a href="#before--after">Before &amp; After</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#output-contract">Output Contract</a> &nbsp;·&nbsp;
+  <a href="#project-structure">Structure</a> &nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
 
-Most developers under-prompt their agents because our intuitions lag behind what frontier models can actually pull off. Invoke `$delulu` (or `/delulu`) on any rough prompt and the agent hands back **only** a sharpened, paste-ready version built around **lucid delusion**: psychotic ambition paired with hard verification loops and honest reporting.
+</div>
+
+---
+
+## Highlights
+
+Most developers under-prompt their agents because intuition lags behind what frontier models can actually pull off. Invoke `$delulu` (or `/delulu`) on any rough prompt and the agent returns **only** a sharpened, paste-ready version built around **lucid delusion**: bold ambition paired with hard verification loops and honest reporting.
+
+| Shift | What it does |
+| :--- | :--- |
+| **Goal end-state over steps** | Defines what "winning" looks like in measurable terms and skips hand-holding middle steps. |
+| **Thanos-snap targets** | Uses bold, round ambition targets (`10x faster`, `cut size in half`) paired with real benchmarks — never fabricated claims. |
+| **Blow up scope, then trim** | Encourages broad exploration first, then converging and trimming back against a real artifact. |
+| **Explicitly exploratory** | Gives permission to rethink architectures, restart cleanly, or revert if an experiment fails. |
+| **Lucid, not blind** | Requires measuring baselines first, surfacing real tradeoffs, and pushing back when risk is genuine. |
+| **Self-verifying** | Requires the receiving agent to run tests, benchmarks, screenshots, or end-to-end checks before claiming done. |
+
+---
+
+## How It Works
+
+`delulu` operates as a pure text-transform layer sitting in front of any execution session.
+
+```mermaid
+flowchart LR
+    A["Rough Prompt ($delulu ...)"] --> B["delulu Skill (Rewrite Only)"]
+    B --> C["Preserve Intent & Constraints"]
+    C --> D["Inject Ambition & Verification Loops"]
+    D --> E["Paste-Ready Plain-Text Prompt"]
+```
 
 ---
 
 ## Before & After
 
 **You type:**
+
 ```text
 $delulu fix the slow login page
 ```
 
 **Your agent replies (and nothing else — no edits, no preamble):**
-> Make login not just fast but instant-feeling — and prove it. Target: cold render and warm reopen both dramatically faster (aim ~10x; anything under ~100ms cold / ~50ms warm reopen counts as winning). First measure the current number precisely and build a real benchmark for the actual slow path (cold load AND reopen, on real data), then iterate until you beat it decisively. You're allowed to be bold: rethink the data flow, throw away and restart, whatever it takes — but prove it with measurements, don't just assert it. Agent verifies its own work end-to-end before reporting. Before committing to anything bold, ask: how insane is this? rate my paranoia 1–10; surface real tradeoffs and back off if they're real. Keep behavior identical; tests green. Don't stop early; make it hit the target, then report exactly what you measured and what you checked.
+
+```text
+Make login not just fast but instant-feeling — and prove it. Target: cold
+render and warm reopen both dramatically faster (aim ~10x; anything under
+~100ms cold / ~50ms warm reopen counts as winning). First measure the current
+number precisely and build a real benchmark for the actual slow path (cold
+load AND reopen, on real data), then iterate until you beat it decisively.
+You're allowed to be bold: rethink the data flow, throw away and restart,
+whatever it takes — but prove it with measurements, don't just assert it.
+Agent verifies its own work end-to-end before reporting. Before committing to
+anything bold, ask: how insane is this? rate my paranoia 1-10; surface real
+tradeoffs and back off if they're real. Keep behavior identical; tests green.
+Don't stop early; make it hit the target, then report exactly what you
+measured and what you checked.
+```
 
 ---
 
-## The Delulu Mindset
+## Quick Start
 
-Every rewritten prompt injects six core shifts while preserving your real constraints and voice:
+Works with any agent supporting the [`SKILL.md`](https://agentskills.io) standard (Claude Code, Codex, Antigravity / Gemini CLI, T3 Code, Cursor, OpenCode, and others).
 
-| Shift | What it does |
-|---|---|
-| **Goal end-state over steps** | Defines what "winning" looks like in measurable terms and skips hand-holding middle steps. |
-| **Thanos-snap targets** | Uses bold, round ambition targets (`10x faster`, `cut size in half`) paired with real benchmarks — never fabricated claims. |
-| **Blow up scope, then trim** | Encourages broad exploration first, then converging and trimming against a real artifact. |
-| **Explicitly exploratory** | Gives permission to rethink architectures, restart cleanly, or revert if an experiment fails. |
-| **Lucid, not blind** | Requires measuring baselines first, surfacing real tradeoffs, and pushing back when something is genuinely risky. |
-| **Self-verifying** | Requires the receiving agent to run tests, benchmarks, screenshots, or end-to-end checks before claiming done. |
-
----
-
-## Output Contract
-
-When `delulu` is invoked:
-
-1. **Never executes.** No file edits, no shell commands, no tool calls to carry out the task.
-2. **Outputs only the rewritten prompt.** No preamble, no commentary, no code fences, no follow-up questions — ready to paste into any agent or app.
-3. **Preserves intent & truth.** Scales ambition without inventing files, APIs, or facts, and never strips safety constraints.
-
----
-
-## Install
-
-Works with any agent supporting the [`SKILL.md`](https://agentskills.io) format (Claude Code, Codex, Antigravity / Gemini CLI, T3 Code, Cursor, OpenCode, etc.).
-
-### Option 1 — Cross-agent CLI (`skills`)
 ```bash
 npx skills add Otterdays/SKILL-delulu
 ```
 
-### Option 2 — Manual Install (Personal / Global)
-Clone and copy into your shared skills hub (or directly into your agent's skills folder):
+<details>
+<summary><strong>Manual Install (Git Clone &amp; Symlinks)</strong></summary>
+
+Clone into your shared skills hub:
 
 ```bash
 git clone https://github.com/Otterdays/SKILL-delulu.git ~/.agents/skills/delulu
@@ -78,12 +115,23 @@ ln -s ~/.agents/skills/delulu ~/.codex/skills/delulu
 ln -s ~/.agents/skills/delulu ~/.gemini/config/skills/delulu
 ```
 
-### Option 3 — Per-Project
-Copy [`SKILL.md`](./SKILL.md) to `<your-repo>/.agents/skills/delulu/SKILL.md` (or `.claude/skills/delulu/SKILL.md`).
+</details>
 
----
+<details>
+<summary><strong>Per-Project Install</strong></summary>
 
-## Usage
+Copy [`SKILL.md`](./SKILL.md) into your repository:
+
+```bash
+mkdir -p .agents/skills/delulu
+cp path/to/SKILL.md .agents/skills/delulu/SKILL.md
+```
+
+(Or place it under `.claude/skills/delulu/SKILL.md` for Claude Code.)
+
+</details>
+
+### Usage
 
 Prefix any prompt with `$delulu` (T3 Code / Codex) or `/delulu` (Claude Code / slash-command agents):
 
@@ -97,20 +145,47 @@ Copy the output and paste it into a fresh session — or run it in whatever app 
 
 ---
 
-## For Agents
+## Output Contract
 
-- **Entrypoint:** [`SKILL.md`](./SKILL.md) (`name: delulu`)
-- **Behavior:** Pure text transform. Do not execute the user's underlying task when this skill is triggered; emit only the rewritten prompt string.
+When `delulu` is invoked, five hard rules apply:
+
+1. **Never executes.** No file edits, no shell commands, no code changes, no tool calls to carry out the underlying task.
+2. **Outputs only the rewritten prompt.** No preamble, no commentary, no code fences, no follow-up questions — plain text ready to paste.
+3. **Preserves intent.** Keeps your real goal, constraints, specifics, names, numbers, and scope decisions.
+4. **Never invents facts.** Scales ambition without fabricating files, APIs, requirements, or results.
+5. **Stays lucid.** Delusional in aim, honest in method — never strips safeguards or instructs an agent to skip verification.
+
+> [!IMPORTANT]
+> The skill invocation itself marks rewrite-only mode. The agent never executes the described task even if asked to "just rehash and run it."
 
 ---
 
-## Inspiration & Credits
+## Project Structure
+
+```text
+delulu/
+├── assets/                   # README visual assets
+│   └── hero-banner.png       # Widescreen prism & calibration-ring hero artwork
+├── LICENSE                   # MIT License
+├── README.md                 # Repository overview, examples & install guide
+└── SKILL.md                  # Portable agent skill definition (name: delulu)
+```
+
+---
+
+## Credits & License
+
+### Inspiration & Credits
 
 Distilled from:
 - *"Your prompts should feel delusional"* — Theo (t3.gg)
-- *"Your Agents Should be Doing So Much More"* — Ben Davis
+- *"Your Agents Should Be Doing So Much More"* — Ben Davis
 - Originating post by [@poteto](https://x.com/poteto/status/2126754224843473374)
 
-## License
+### License
 
 MIT — see [LICENSE](./LICENSE).
+
+<div align="center">
+  <sub><a href="#delulu">Back to top ↑</a></sub>
+</div>
